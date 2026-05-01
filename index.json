@@ -105,7 +105,7 @@
       "display_name": "Stocks",
       "tagline": "Voice-controlled stock quotes via Alpha Vantage.",
       "version": "0.1.0",
-      "tier": "community",
+      "tier": "first-party",
       "categories": ["finance", "data"],
       "config_schema_present": true,
       "platforms": ["linux", "darwin", "windows"],

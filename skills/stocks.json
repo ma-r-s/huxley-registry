@@ -5,7 +5,7 @@
   "tagline": "Voice-controlled stock quotes via Alpha Vantage.",
   "description": "Three voice tools: get_stock_price, get_watchlist_summary, compare_stocks. Reference third-party skill — the worked example the Huxley authoring docs walk through line by line. Demonstrates the three JSON-Schema config shapes (secret string, array, enum), ctx.secrets, soft-fail on missing API key, two-layer error classification (provider raises typed errors → skill catches and translates).",
   "version": "0.1.0",
-  "tier": "community",
+  "tier": "first-party",
   "author": { "github": "ma-r-s", "name": "Mario Ruiz" },
   "license": "MIT",
   "huxley_sdk_min": "0.1.0",
@@ -17,9 +17,9 @@
     "did the S&P close up today"
   ],
   "links": {
-    "source": "https://github.com/ma-r-s/huxley-skill-stocks",
-    "docs": "https://github.com/ma-r-s/huxley-skill-stocks#readme",
-    "issues": "https://github.com/ma-r-s/huxley-skill-stocks/issues"
+    "source": "https://github.com/ma-r-s/Huxley/tree/main/server/skills/stocks",
+    "docs": "https://github.com/ma-r-s/Huxley/blob/main/server/skills/stocks/README.md",
+    "issues": "https://github.com/ma-r-s/Huxley/issues"
   },
   "install": {
     "pypi": "huxley-skill-stocks",
