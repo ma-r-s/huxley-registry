@@ -1,0 +1,212 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/ma-r-s/huxley-registry/blob/main/schema.json",
+  "title": "Huxley skill registry entry",
+  "description": "One skill in the Huxley registry. Each skills/<name>.json file matches this schema; the array of entries forms index.json.",
+  "type": "object",
+  "required": [
+    "namespace",
+    "name",
+    "display_name",
+    "tagline",
+    "description",
+    "version",
+    "tier",
+    "author",
+    "license",
+    "huxley_sdk_min",
+    "categories",
+    "voice_intents",
+    "links",
+    "install",
+    "config_schema_present",
+    "platforms",
+    "submitted_at"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "namespace": {
+      "type": "string",
+      "pattern": "^io\\.github\\.[a-z0-9][a-z0-9-]*[a-z0-9]\\.[a-z0-9][a-z0-9-]*[a-z0-9]$",
+      "description": "Reverse-DNS namespace tying the skill to a verifiable GitHub identity. Format: io.github.<github-handle>.<skill-name>. The PR submitter's GitHub account must match the handle. Domain-based namespaces (com.example.<skill>) are reserved for v2 with DNS challenge."
+    },
+    "name": {
+      "type": "string",
+      "pattern": "^huxley-skill-[a-z0-9][a-z0-9-]*[a-z0-9]$",
+      "description": "PyPI package name. By convention all Huxley skills use the `huxley-skill-` prefix."
+    },
+    "display_name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 40,
+      "description": "Human-readable name shown in registry UIs (e.g. 'Stocks', 'Audiobooks'). Title case; under 40 chars."
+    },
+    "tagline": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100,
+      "description": "One-line pitch. Under 100 characters. Goes on the registry tile + the PWA Marketplace card (v2)."
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 1000,
+      "description": "Longer description for the detail page. Plain-text or simple Markdown. Under 1000 chars."
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+([.-][a-zA-Z0-9.-]+)?$",
+      "description": "Latest released version (semver). Should match the package's PyPI version at submission time. The dynamic Tier-2 API will keep this fresh by polling PyPI; the static field is the snapshot from when the entry was last edited."
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["first-party", "community", "experimental"],
+      "description": "Curation tier. `first-party`: maintained in the Huxley repo's workspace by the framework's authors. `community`: maintained by anyone else; gone through PR review. `experimental`: early / unstable / not yet stable for general use. Tier is a curation label, not an installation privilege — every tier installs the same way."
+    },
+    "author": {
+      "type": "object",
+      "required": ["github", "name"],
+      "additionalProperties": false,
+      "properties": {
+        "github": {
+          "type": "string",
+          "pattern": "^[a-z0-9][a-z0-9-]*[a-z0-9]$",
+          "description": "GitHub handle. Must match the namespace's <github-handle> portion AND the PR submitter."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Display name shown in attribution."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "description": "Optional contact email."
+        }
+      }
+    },
+    "license": {
+      "type": "string",
+      "description": "SPDX license identifier (e.g. MIT, Apache-2.0). The skill's pyproject.toml license field should match."
+    },
+    "huxley_sdk_min": {
+      "type": "string",
+      "pattern": "^[0-9]+\\.[0-9]+\\.[0-9]+$",
+      "description": "Minimum huxley-sdk version this skill works against. Clients use this to filter incompatible skills out of the install UI."
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "audio",
+          "calendar",
+          "communication",
+          "data",
+          "developer",
+          "entertainment",
+          "finance",
+          "health",
+          "home",
+          "knowledge",
+          "media",
+          "messaging",
+          "news",
+          "productivity",
+          "smart-home",
+          "system",
+          "transport",
+          "travel",
+          "utility",
+          "weather"
+        ]
+      },
+      "minItems": 1,
+      "maxItems": 4,
+      "uniqueItems": true,
+      "description": "1-4 categories from the controlled vocabulary above. Used for browsing + filtering. New categories added by registry-repo PR (no per-skill ad-hoc categories)."
+    },
+    "voice_intents": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1, "maxLength": 200 },
+      "minItems": 1,
+      "maxItems": 10,
+      "description": "1-10 example utterances the skill responds to. Used in the install UI to show 'this skill knows how to handle X'. Plain user-spoken text, not technical jargon."
+    },
+    "links": {
+      "type": "object",
+      "required": ["source", "docs"],
+      "additionalProperties": false,
+      "properties": {
+        "source": {
+          "type": "string",
+          "format": "uri",
+          "description": "Public source-code URL (typically the GitHub repo)."
+        },
+        "docs": {
+          "type": "string",
+          "format": "uri",
+          "description": "Public docs URL — the README or a dedicated docs site is fine."
+        },
+        "issues": {
+          "type": "string",
+          "format": "uri",
+          "description": "Public issues URL for users to report bugs."
+        },
+        "homepage": {
+          "type": "string",
+          "format": "uri",
+          "description": "Optional marketing / landing URL if separate from source."
+        }
+      }
+    },
+    "install": {
+      "type": "object",
+      "required": ["pypi", "command"],
+      "additionalProperties": false,
+      "properties": {
+        "pypi": {
+          "type": "string",
+          "pattern": "^huxley-skill-[a-z0-9][a-z0-9-]*[a-z0-9]$",
+          "description": "PyPI package name. Must match the `name` field at the top level."
+        },
+        "command": {
+          "type": "string",
+          "pattern": "^uv add huxley-skill-[a-z0-9][a-z0-9-]*[a-z0-9]$",
+          "description": "Exact `uv add` invocation. The PWA's install button will run this on the user's behalf in v2."
+        },
+        "extras": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Optional list of optional-dep extras the user can opt into (e.g. ['gpu', 'extra-codecs']). Maps to `uv add huxley-skill-foo[gpu]`."
+        }
+      }
+    },
+    "config_schema_present": {
+      "type": "boolean",
+      "description": "True if the skill declares a non-None `config_schema` ClassVar. v2's PWA renders a form from this; if false the skill needs manual YAML config."
+    },
+    "platforms": {
+      "type": "array",
+      "items": { "type": "string", "enum": ["linux", "darwin", "windows"] },
+      "minItems": 1,
+      "uniqueItems": true,
+      "description": "Platforms the skill is known to work on. Skills with native deps (e.g. ntgcalls) should restrict; pure-Python skills typically list all three."
+    },
+    "submitted_at": {
+      "type": "string",
+      "format": "date",
+      "description": "ISO date the entry was submitted (YYYY-MM-DD). Updated on each substantive PR to the entry."
+    },
+    "deprecated": {
+      "type": "boolean",
+      "default": false,
+      "description": "If true, the registry hides this skill from default browsing but keeps the entry for reproducibility. Used when a skill is abandoned or superseded."
+    },
+    "deprecation_reason": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "Required if `deprecated: true`. One sentence explaining why and what to use instead."
+    }
+  }
+}

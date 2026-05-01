@@ -1,0 +1,31 @@
+{
+  "namespace": "io.github.ma-r-s.huxley-skill-telegram",
+  "name": "huxley-skill-telegram",
+  "display_name": "Telegram",
+  "tagline": "Full-duplex Telegram voice calls + text messaging via a single Pyrogram userbot.",
+  "description": "Four voice tools: call_contact, send_message, answer_incoming_call, reject_incoming_call. p2p voice via py-tgcalls + ntgcalls (native C++) — full-duplex live PCM bridged through Huxley's InputClaim. Inbound text debounce-coalesces per sender; bounded backfill on connect surfaces unread messages. Native dep means first install on a Pi can take 60-90s.",
+  "version": "0.1.0",
+  "tier": "first-party",
+  "author": { "github": "ma-r-s", "name": "Mario Ruiz" },
+  "license": "MIT",
+  "huxley_sdk_min": "0.1.0",
+  "categories": ["communication", "messaging"],
+  "voice_intents": [
+    "call mom",
+    "tell papá I'll be late",
+    "answer the call",
+    "send a message to Hija"
+  ],
+  "links": {
+    "source": "https://github.com/ma-r-s/Huxley/tree/main/server/skills/telegram",
+    "docs": "https://github.com/ma-r-s/Huxley/blob/main/docs/skills/telegram.md",
+    "issues": "https://github.com/ma-r-s/Huxley/issues"
+  },
+  "install": {
+    "pypi": "huxley-skill-telegram",
+    "command": "uv add huxley-skill-telegram"
+  },
+  "config_schema_present": false,
+  "platforms": ["linux", "darwin"],
+  "submitted_at": "2026-05-01"
+}

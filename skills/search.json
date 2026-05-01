@@ -1,0 +1,30 @@
+{
+  "namespace": "io.github.ma-r-s.huxley-skill-search",
+  "name": "huxley-skill-search",
+  "display_name": "Search",
+  "tagline": "Free open-web search via DuckDuckGo, no API key required.",
+  "description": "Single voice tool search_the_web. In-memory TTL cache for repeat queries; consecutive-failure circuit breaker so DDG outages don't make every query hang for 4s. The first first-party skill to adopt the config_schema convention (safesearch enum) — useful reference for skill authors.",
+  "version": "0.1.0",
+  "tier": "first-party",
+  "author": { "github": "ma-r-s", "name": "Mario Ruiz" },
+  "license": "MIT",
+  "huxley_sdk_min": "0.1.0",
+  "categories": ["knowledge", "utility"],
+  "voice_intents": [
+    "search for the weather in Bogota",
+    "what is the population of Madrid",
+    "look up restaurants near me"
+  ],
+  "links": {
+    "source": "https://github.com/ma-r-s/Huxley/tree/main/server/skills/search",
+    "docs": "https://github.com/ma-r-s/Huxley/blob/main/docs/skills/search.md",
+    "issues": "https://github.com/ma-r-s/Huxley/issues"
+  },
+  "install": {
+    "pypi": "huxley-skill-search",
+    "command": "uv add huxley-skill-search"
+  },
+  "config_schema_present": true,
+  "platforms": ["linux", "darwin", "windows"],
+  "submitted_at": "2026-05-01"
+}

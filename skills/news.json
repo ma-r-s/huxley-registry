@@ -1,0 +1,30 @@
+{
+  "namespace": "io.github.ma-r-s.huxley-skill-news",
+  "name": "huxley-skill-news",
+  "display_name": "News",
+  "tagline": "Headlines from Google News RSS plus an Open-Meteo weather card.",
+  "description": "Two voice tools: get_news (headlines for the persona's country, filtered by configured interests) and get_weather (Open-Meteo forecast for the persona's lat/lon). No API keys. In-memory TTL cache so repeated queries don't re-fetch within a turn.",
+  "version": "0.1.0",
+  "tier": "first-party",
+  "author": { "github": "ma-r-s", "name": "Mario Ruiz" },
+  "license": "MIT",
+  "huxley_sdk_min": "0.1.0",
+  "categories": ["news", "weather", "knowledge"],
+  "voice_intents": [
+    "what's the news",
+    "what's the weather",
+    "is it going to rain today"
+  ],
+  "links": {
+    "source": "https://github.com/ma-r-s/Huxley/tree/main/server/skills/news",
+    "docs": "https://github.com/ma-r-s/Huxley/blob/main/docs/skills/news.md",
+    "issues": "https://github.com/ma-r-s/Huxley/issues"
+  },
+  "install": {
+    "pypi": "huxley-skill-news",
+    "command": "uv add huxley-skill-news"
+  },
+  "config_schema_present": false,
+  "platforms": ["linux", "darwin", "windows"],
+  "submitted_at": "2026-05-01"
+}

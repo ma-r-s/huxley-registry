@@ -1,0 +1,21 @@
+name: Validate registry
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install validator deps
+        run: pip install jsonschema==4.23.0
+      - name: Validate every skills/*.json against schema.json
+        run: python scripts/validate.py
+      - name: Verify index.json is in sync with skills/*.json
+        run: python scripts/check_index_sync.py

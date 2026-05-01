@@ -1,0 +1,31 @@
+{
+  "namespace": "io.github.ma-r-s.huxley-skill-system",
+  "name": "huxley-skill-system",
+  "display_name": "System",
+  "tagline": "Current time + volume control. The simplest first-party skill.",
+  "description": "Two voice tools: get_time (formatted date string in the configured timezone, in the persona's UI language) and set_volume (PlaySound side-effect with a target-volume hint). Stateless. Declares the simplest possible config_schema — exactly one user-tunable field — making it a clean template for a minimal skill.",
+  "version": "0.1.0",
+  "tier": "first-party",
+  "author": { "github": "ma-r-s", "name": "Mario Ruiz" },
+  "license": "MIT",
+  "huxley_sdk_min": "0.1.0",
+  "categories": ["system", "utility"],
+  "voice_intents": [
+    "what time is it",
+    "louder",
+    "lower the volume",
+    "set the volume to 70"
+  ],
+  "links": {
+    "source": "https://github.com/ma-r-s/Huxley/tree/main/server/skills/system",
+    "docs": "https://github.com/ma-r-s/Huxley/blob/main/server/skills/system/README.md",
+    "issues": "https://github.com/ma-r-s/Huxley/issues"
+  },
+  "install": {
+    "pypi": "huxley-skill-system",
+    "command": "uv add huxley-skill-system"
+  },
+  "config_schema_present": true,
+  "platforms": ["linux", "darwin", "windows"],
+  "submitted_at": "2026-05-01"
+}

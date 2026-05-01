@@ -1,0 +1,30 @@
+{
+  "namespace": "io.github.ma-r-s.huxley-skill-timers",
+  "name": "huxley-skill-timers",
+  "display_name": "Timers",
+  "tagline": "One-shot relative timers. \"Remind me in 5 minutes.\"",
+  "description": "Single voice tool set_timer(seconds, message). Persistent across restarts via ctx.storage; supervised via ctx.background_task. Stale-restore guard drops timers whose fire_at is more than the configured threshold in the past, preventing 'your 7am wake-up is firing at 6pm' surprises after a long downtime. For calendar-time reminders use huxley-skill-reminders.",
+  "version": "0.1.0",
+  "tier": "first-party",
+  "author": { "github": "ma-r-s", "name": "Mario Ruiz" },
+  "license": "MIT",
+  "huxley_sdk_min": "0.1.0",
+  "categories": ["productivity", "utility"],
+  "voice_intents": [
+    "set a timer for 5 minutes",
+    "remind me in 30 seconds to take it out of the oven",
+    "wake me up in 20 minutes"
+  ],
+  "links": {
+    "source": "https://github.com/ma-r-s/Huxley/tree/main/server/skills/timers",
+    "docs": "https://github.com/ma-r-s/Huxley/blob/main/docs/skills/timers.md",
+    "issues": "https://github.com/ma-r-s/Huxley/issues"
+  },
+  "install": {
+    "pypi": "huxley-skill-timers",
+    "command": "uv add huxley-skill-timers"
+  },
+  "config_schema_present": false,
+  "platforms": ["linux", "darwin", "windows"],
+  "submitted_at": "2026-05-01"
+}
